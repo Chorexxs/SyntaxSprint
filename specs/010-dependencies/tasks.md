@@ -119,6 +119,17 @@ Referencia: `specs/010-dependencies/spec.md`
     87 tests OK + 1 omitido, `isort` limpio, `pylint` 10.00/10 y `pip-audit` sin
     vulnerabilidades. Informe: `audits/dependencies/2026-11-23-actualizacion.md`.
 
+## Fase 5 — Parches 2026-12-14
+
+- [x] **T010-14** Aplicar el grupo `python-parches` (Django 5.2.20, psycopg 3.3.10,
+  coverage 7.18.0 y pylint 4.2.0).
+  - Requisitos: `RF-010-03`, `RF-010-04`, `RF-010-06`, `RF-010-08`, `RF-010-10`
+  - Archivos: `requirements.txt`, `requirements-dev.txt`
+  - DoD: CI en verde, verificación local completa e informe con antes/después.
+  - Evidencia: rama `dependencias/parches-2026-12-14`; `check` 0 issues, migraciones sin
+    cambios, 89 tests OK + 1 omitido, `isort` limpio, `pylint` 10.00/10 y `pip-audit`
+    sin vulnerabilidades. Informe: `audits/dependencies/2026-12-14-actualizacion.md`.
+
 ## Deuda técnica / Backlog
 
 - [ ] Evaluar Vitest 5 cuando el CI migre a Node 22 (exige Node ≥ 22.12).
@@ -139,3 +150,4 @@ Referencia: `specs/010-dependencies/spec.md`
 | 2026-11-10 | Primera ejecución: requirements separados, `requests` eliminado, Tailwind fijado y Dependabot activado |
 | 2026-11-12 | T010-12: Python 3.12 minor, WSGI y hosts de Vercel |
 | 2026-11-23 | T010-13: parches de `psycopg` 3.3.9, `coverage` 7.17.3 y `pylint` 4.1.4 |
+| 2026-12-14 | T010-14: Django 5.2.20 (6 CVE), `psycopg` 3.3.10, `coverage` 7.18.0 y `pylint` 4.2.0 |
