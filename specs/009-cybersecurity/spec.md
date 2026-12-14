@@ -352,6 +352,13 @@ y las 6 cuentas más las 2 contraseñas hardcodeadas deben considerarse comprome
 > cerró el 2026-11-17: el repositorio es público y mantiene secret scanning, push
 > protection y Dependabot activos.
 
+> Auditoría del 2026-12-14 (`3ea02cc`):
+> `audits/security/2026-12-14-auditoria.md` → riesgo **MEDIO**, 0
+> CRÍTICAS/ALTAS, 1 MEDIA y 4 BAJAS (SEC-031…SEC-035), más 4 INFO. Sin secretos
+> reales ni CVEs de Python; el escáner histórico repite los falsos positivos
+> SEC-027/028. La actualización a Django 5.2.20 cerró las 7 alertas de Dependabot
+> sobre la rama por defecto. Tareas abiertas: `T009-40`…`T009-44`.
+
 ## 14. Fuera de alcance
 
 - Explotación de vulnerabilidades.

@@ -266,6 +266,49 @@ Referencia: `specs/009-cybersecurity/spec.md`
   - DoD: checklist firmado con secret scanning, push protection, Dependabot, permisos
     de Actions, Pages deshabilitado, sin releases con datos y rotaciones confirmadas. ✅
 
+## Fase 10 — Auditoría 2026-12-14
+
+- [ ] **T009-40** Añadir un contador global por IP al login, además del de
+  `usuario+IP`, para frenar el *password spraying*.
+  - Requisito: `RF-009-07`
+  - Archivos: `backend/auth_views.py`, `backend/ratelimit.py`, `backend/tests.py`
+  - Hallazgo: `SEC-031`
+  - DoD: 5 fallos contra un usuario no bloquean a otro, pero 30 fallos desde la misma
+    IP en 5 minutos sí; tests de ambos contadores.
+
+- [ ] **T009-41** Limitar la creación de cuentas en `/signup` por IP.
+  - Requisito: `RF-009-07`
+  - Archivos: `backend/auth_views.py`, `backend/ratelimit.py`, `backend/tests.py`
+  - Hallazgo: `SEC-032`
+  - DoD: el límite devuelve 429 o mensaje genérico y no afecta al login existente.
+
+- [ ] **T009-42** Limitar el guardado de resultados por usuario y definir retención.
+  - Requisito: `RF-009-07`, `RF-009-11`
+  - Archivos: `backend/result_views.py`, `backend/ratelimit.py`, `backend/tests.py`
+  - Hallazgo: `SEC-033`
+  - DoD: un usuario no puede escribir sin límite y existe una política de retención
+    documentada.
+
+- [ ] **T009-43** Actualizar `ws` a ≥8.23.0 y verificar las pruebas JS.
+  - Requisito: `RF-009-09`
+  - Archivos: `package-lock.json`
+  - Hallazgo: `SEC-034`
+  - DoD: `npm audit` sin avisos y `npm run test:js` en verde.
+
+- [ ] **T009-44** Enrolar TOTP del staff y activar `ADMIN_TOTP_REQUIRED` en producción.
+  - Requisito: `RF-009-06`, `RF-009-07`
+  - Archivos: `render.yaml` (variable de Render), `backend/totp.py`
+  - Hallazgo: `SEC-035`
+  - DoD: login del admin exige código TOTP y se documenta el procedimiento de rescate.
+
+- [x] **T009-45** Ejecutar la auditoría de seguridad del 2026-12-14 y publicar el informe.
+  - Requisitos: `RF-009-01`…`RF-009-13`
+  - Archivos: `audits/security/2026-12-14-auditoria.md`
+  - Evidencia: 158 commits escaneados; 0 secretos reales; 0 CVEs Python; 1 MEDIA
+    (SEC-031) y 4 BAJAS (SEC-032…035); `check --deploy` 0; 7 alertas Django de
+    Dependabot cerradas por 5.2.20.
+  - DoD: informe con evidencia reproducible, sin valores de secretos. ✅
+
 ## Deuda técnica / Backlog
 
 - [ ] Pre-commit hook con `scan_secrets.py` y `gitleaks`.
@@ -293,3 +336,4 @@ Referencia: `specs/009-cybersecurity/spec.md`
 | 2026-11-12 | Auditoría prepublicación: BAJO; 0 críticas/altas y 4 bajas de PII/prevención |
 | 2026-11-12 | T009-37/38: PII decidida, captura fuera del árbol y `.gitignore` ampliado |
 | 2026-11-17 | T009-39 cerrada: ajustes de GitHub verificados y repositorio público |
+| 2026-12-14 | Auditoría: MEDIO; 0 críticas/altas, 1 media (SEC-031) y 4 bajas; T009-40…T009-44 abiertas |

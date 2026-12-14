@@ -45,6 +45,7 @@ audits/
 | 2026-11-12 | Código | `code/2026-11-12-reauditoria.md` | 8.9/10 (B); 0 ALTA, 1 MEDIA (tooling) |
 | 2026-11-12 | Código | `code/2026-11-12-auditoria-arquitectura.md` | 8.6/10 (B); 0 ALTA, 2 MEDIA y 2 BAJA |
 | 2026-11-12 | Seguridad | `security/2026-11-12-auditoria-prepublicacion.md` | BAJO; 0 CRÍTICAS/ALTAS, 4 BAJAS (2 cerradas, 2 aceptadas) |
+| 2026-12-14 | Seguridad | `security/2026-12-14-auditoria.md` | MEDIO; 0 CRÍTICAS/ALTAS, 1 MEDIA y 4 BAJAS abiertas |
 
 > El historial está purgado, GitHub Pages devuelve 404 y la `SECRET_KEY` de producción
 > está rotada. Las API keys de Render e InsForge se revocaron el 2026-11-11 y el reset
