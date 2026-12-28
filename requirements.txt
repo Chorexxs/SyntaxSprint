@@ -2,9 +2,9 @@
 # Las transitivas las resuelve pip a partir de estas.
 # Actualizar con specs/010-dependencies/spec.md (solo bajo demanda).
 
-dj-database-url==3.1.2
+dj-database-url==3.2.0
 Django==5.2.20
 gunicorn==25.3.0
-psycopg[binary]==3.3.10
+psycopg[binary]==3.3.11
 python-decouple==3.8
 whitenoise==6.12.0
